@@ -1,6 +1,6 @@
 # แอปตรวจความพร้อมสินค้า
 
-## [เปิดแอป](https://script.google.com/macros/s/AKfycby3Tj5sr362XiZlIYtdLCp3wm47GUlciWeOa3hlk5IY1LGk8A8QTeOfnqS8BUiXYpMzzg/exec)
+## [เปิดแอป](https://putcdcmc.github.io/po-block-check/)
 
 กดลิงก์ด้านบน แล้วใส่รหัสของตัวเอง
 
@@ -24,5 +24,6 @@
 
 ## ข้อควรระวัง
 
-- GitHub เก็บเฉพาะโค้ด ตัวแอปทำงานบน Google และผลตรวจเก็บใน Google Sheets
+- หน้าแอปเปิดจาก GitHub Pages (index.html) ส่วนผลตรวจเก็บใน Google Sheets ผ่าน Code.gs
+- ที่อยู่ของ Google Apps Script ตั้งไว้ใน config.js
 - อย่าใส่รหัส ชื่อจริงของพนักงาน ลิงก์สำหรับ Excel หรือผลตรวจไว้ใน repository นี้
