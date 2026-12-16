@@ -52,6 +52,13 @@ function doGet(e) {
   return HtmlService.createHtmlOutput(HTML_.join('\n')).setTitle('ตรวจความพร้อมสินค้า').addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
+// หน้าแอปที่อยู่บน GitHub Pages เรียกผ่านช่องทางนี้ ต้องมีรหัสทุกครั้งเหมือนกัน
+function doPost(e) {
+  var r;
+  try { var q = JSON.parse(e.postData.contents); r = api(q.pass, String(q.action), q.json); } catch (err) { r = JSON.stringify({ err: 'bad' }); }
+  return ContentService.createTextOutput(r).setMimeType(ContentService.MimeType.JSON);
+}
+
 // แก้ในชีตโดยตรงแล้วให้แอปรู้ว่าข้อมูลเปลี่ยน
 function onEdit() { bump_(); }
 
@@ -334,8 +341,8 @@ var HTML_ = [
 "<script>{",
 "const $=i=>document.getElementById(i),K='ckpass';let pass='',ver='',S=null,go=null,subs=[],fails=0,busy=0;",
 "const mem=v=>{try{if(v===undefined)return localStorage.getItem(K)||'';v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch{return ''}};",
-"const rpc=(a,d)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(t=>{const r=JSON.parse(t);r.err?no(r):ok(r)}).withFailureHandler(()=>no({err:'net'})).api(pass,a,JSON.stringify(d||{})));",
-"const take=r=>{if(r.same)return;ver=r.ver;S={};window.ckMe=r.me;for(const c of r.checks)S['checks/'+c.id]=c;for(const p of r.plans)S['plans/'+p.id]={...p,at:p.id};S['config/main']=r.who.length?{who:r.who,codes:r.codes,url:r.url}:undefined;subs.forEach(f=>f())};",
+"const rpc=(a,d)=>window.API_URL?fetch(window.API_URL,{method:'POST',body:JSON.stringify({pass,action:a,json:JSON.stringify(d||{})})}).then(r=>r.json()).then(r=>r.err?Promise.reject(r):r,()=>Promise.reject({err:'net'})):new Promise((ok,no)=>google.script.run.withSuccessHandler(t=>{const r=JSON.parse(t);r.err?no(r):ok(r)}).withFailureHandler(()=>no({err:'net'})).api(pass,a,JSON.stringify(d||{})));",
+"const take=r=>{if(r.same)return;ver=r.ver;S={};window.ckMe=r.me;for(const c of r.checks)S['checks/'+c.id]=c;for(const p of r.plans)S['plans/'+p.id]={...p,at:p.id};S['config/main']=r.who.length?{who:r.who,codes:r.codes,url:window.API_URL?location.origin+location.pathname:r.url}:undefined;subs.forEach(f=>f())};",
 "const lock=t=>{mem('');pass='';ver='';$('lock').hidden=false;$('le').textContent=t||'';$('lp').value='';$('lp').focus()};",
 "window.ckOut=()=>lock();",
 "const call=async(a,d)=>{busy++;try{take(await rpc(a,d))}catch(e){if(e.err==='pass')lock('รหัสถูกเปลี่ยนแล้ว ใส่รหัสใหม่');throw{code:e.err==='deny'||e.err==='late'?e.err:e.err==='bad'?'invalid_argument':e.err==='busy'?'resource_exhausted':'unavailable'}}finally{busy--}};",
