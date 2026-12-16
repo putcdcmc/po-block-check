@@ -1,5 +1,9 @@
 # แอปตรวจความพร้อมสินค้า
 
+## [เปิดแอป](https://script.google.com/macros/s/AKfycby3Tj5sr362XiZlIYtdLCp3wm47GUlciWeOa3hlk5IY1LGk8A8QTeOfnqS8BUiXYpMzzg/exec)
+
+กดลิงก์ด้านบน แล้วใส่รหัสของตัวเอง
+
 เว็บแอปบันทึกและติดตามผลตรวจความพร้อมสินค้า แยกตาม PO และ BLOCK ทำงานบน Google Sheets และ Google Apps Script
 
 ## ทำอะไรได้
